@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Search, Heart, ShoppingBag, User } from 'lucide-react';
+import { Heart, ShoppingBag } from 'lucide-react';
 
 const Header: React.FC = () => {
   const router = useRouter();
-  const [searchQuery, setSearchQuery] = useState('');
 
   const navLinks = [
     { name: 'Trang chủ', path: '/' },
@@ -13,13 +12,6 @@ const Header: React.FC = () => {
     { name: 'Tin tức', path: '/tin-tuc' },
     { name: 'Liên hệ', path: '/lien-he' },
   ];
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      router.push(`/san-pham?search=${encodeURIComponent(searchQuery)}`);
-    }
-  };
 
   return (
     <header className="site-header">
@@ -44,18 +36,6 @@ const Header: React.FC = () => {
             );
           })}
         </nav>
-
-        {/* Search Bar */}
-        <form onSubmit={handleSearchSubmit} className="search-form">
-          <Search className="search-icon" size={16} />
-          <input
-            type="text"
-            placeholder="Tìm kiếm sản phẩm"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="search-input"
-          />
-        </form>
 
         {/* Action Icons & Auth */}
         <div className="header-actions">

@@ -52,11 +52,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Product Details */}
         <div className="product-info">
-          <h3 className="product-name">{product.name}</h3>
-          
-          <div className="price-row">
-            <span className="product-price">{formatCurrency(product.price)}</span>
-            <span className="price-unit">/kg</span>
+          <div className="card-name-price">
+            <h3 className="product-name">{product.name}</h3>
+            <div className="price-row">
+              <span className="product-price">{formatCurrency(product.price)}</span>
+              <span className="price-unit">/kg</span>
+            </div>
           </div>
 
           <button className="btn-black btn-buy" onClick={handleAddToCart}>

@@ -14,28 +14,12 @@ const featuredProductsList: Product[] = [
     category: 'Củ quả',
   },
   {
-    id: 'tom-su',
-    name: 'Tôm sú',
-    price: 320000,
-    description: 'Tôm sú tươi sống, thịt chắc ngọt, đánh bắt tự nhiên.',
-    imageUrl: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80',
-    category: 'Tôm',
-  },
-  {
     id: 'muc-la',
     name: 'Mực lá tươi',
     price: 280000,
-    description: 'Mực lá mi nhon, thịt dày và giòn ngọt.',
+    description: 'Mực lá tươi vừa cập bến, thịt dày, ngọt lịm và giòn sần sật.',
     imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80',
     category: 'Mực',
-  },
-  {
-    id: 'dau-tay',
-    name: 'Dâu tây hữu cơ',
-    price: 150000,
-    description: 'Dâu tây đỏ mọng, chua nhẹ ngọt thanh đạt chuẩn VietGAP.',
-    imageUrl: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80',
-    category: 'Trái cây',
   },
 ];
 

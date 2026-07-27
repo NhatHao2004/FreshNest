@@ -1,59 +1,82 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Head from 'next/head';
-import { Search, SlidersHorizontal, X, ChevronDown } from 'lucide-react';
+import { useRouter } from 'next/router';
+import { Search, SlidersHorizontal, X, ChevronDown, LayoutGrid } from 'lucide-react';
 import ProductCard from '../../components/product/ProductCard';
 import { Product } from '../../types';
 import { FaLeaf, FaCarrot, FaAppleWhole, FaFish } from 'react-icons/fa6';
 import { GiMushroom, GiShrimp, GiCrab, GiSquid } from 'react-icons/gi';
-import { MdApps } from 'react-icons/md';
 
 // ─── Full product list ──────────────────────────────────────────────────────
 const allProducts: Product[] = [
   { id: 'ca-chua', name: 'Cà chua', price: 30000, description: 'Cà chua mọng nước, thu hoạch tươi mỗi ngày.', imageUrl: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80', category: 'Củ quả' },
-  { id: 'rau-muong', name: 'Rau muống', price: 15000, description: 'Rau muống xanh mướt, giòn tươi.', imageUrl: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', category: 'Rau xanh' },
-  { id: 'tom-su', name: 'Tôm sú', price: 320000, description: 'Tôm sú tươi sống, thịt chắc ngọt.', imageUrl: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80', category: 'Tôm' },
   { id: 'muc-la', name: 'Mực lá tươi', price: 280000, description: 'Mực lá thịt dày, giòn ngọt.', imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80', category: 'Mực' },
-  { id: 'dau-tay', name: 'Dâu tây hữu cơ', price: 150000, description: 'Dâu tây đỏ mọng, chua nhẹ ngọt thanh.', imageUrl: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80', category: 'Trái cây' },
-  { id: 'ca-basa', name: 'Cá basa phi lê', price: 120000, description: 'Cá basa phi lê sạch, không xương, thịt mềm.', imageUrl: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=600&q=80', category: 'Hải sản' },
-  { id: 'nam-huong', name: 'Nấm hương', price: 85000, description: 'Nấm hương thơm ngậy, bổ dưỡng.', imageUrl: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80', category: 'Nấm' },
-  { id: 'cua-bien', name: 'Cua biển', price: 450000, description: 'Cua biển tươi sống, nhiều gạch và thịt chắc.', imageUrl: 'https://images.unsplash.com/photo-1550461716-dbf266b2a8a7?auto=format&fit=crop&w=600&q=80', category: 'Cua' },
-  { id: 'carrot', name: 'Cà rốt', price: 20000, description: 'Cà rốt tươi giòn, giàu beta-carotene.', imageUrl: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=600&q=80', category: 'Củ quả' },
-  { id: 'xoai', name: 'Xoài cát Hòa Lộc', price: 95000, description: 'Xoài thơm ngọt, đặc sản Tiền Giang.', imageUrl: 'https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=600&q=80', category: 'Trái cây' },
-  { id: 'rau-cai', name: 'Cải xanh', price: 18000, description: 'Cải xanh non mướt, sạch không phun thuốc.', imageUrl: 'https://images.unsplash.com/photo-1556801712-76c2e5d08d0f?auto=format&fit=crop&w=600&q=80', category: 'Rau xanh' },
-  { id: 'tom-the', name: 'Tôm thẻ chân trắng', price: 220000, description: 'Tôm thẻ nuôi sạch, tươi nguyên.', imageUrl: 'https://images.unsplash.com/photo-1624728405132-e3c4c4ba57f7?auto=format&fit=crop&w=600&q=80', category: 'Tôm' },
 ];
 
 // ─── Category config ─────────────────────────────────────────────────────────
 const categoryList = [
-  { id: 'Rau xanh', label: 'Rau xanh', icon: <FaLeaf />, color: '#111827' },
-  { id: 'Củ quả', label: 'Củ quả', icon: <FaCarrot />, color: '#111827' },
-  { id: 'Trái cây', label: 'Trái cây', icon: <FaAppleWhole />, color: '#111827' },
-  { id: 'Nấm', label: 'Nấm', icon: <GiMushroom />, color: '#111827' },
-  { id: 'Hải sản', label: 'Hải sản', icon: <FaFish />, color: '#111827' },
-  { id: 'Tôm', label: 'Tôm', icon: <GiShrimp />, color: '#111827' },
-  { id: 'Cua', label: 'Cua', icon: <GiCrab />, color: '#111827' },
-  { id: 'Mực', label: 'Mực', icon: <GiSquid />, color: '#111827' },
+  { id: 'Rau xanh', label: 'Rau xanh', icon: <FaLeaf />, color: '#16A34A', bgColor: '#DCFCE7' },
+  { id: 'Củ quả', label: 'Củ quả', icon: <FaCarrot />, color: '#EA580C', bgColor: '#FFEDD5' },
+  { id: 'Trái cây', label: 'Trái cây', icon: <FaAppleWhole />, color: '#DB2777', bgColor: '#FCE7F3' },
+  { id: 'Nấm', label: 'Nấm', icon: <GiMushroom />, color: '#92400E', bgColor: '#FEF3C7' },
+  { id: 'Hải sản', label: 'Hải sản', icon: <FaFish />, color: '#2563EB', bgColor: '#DBEAFE' },
+  { id: 'Tôm', label: 'Tôm', icon: <GiShrimp />, color: '#DC2626', bgColor: '#FEE2E2' },
+  { id: 'Cua', label: 'Cua', icon: <GiCrab />, color: '#7C3AED', bgColor: '#F3E8FF' },
+  { id: 'Mực', label: 'Mực', icon: <GiSquid />, color: '#ffc800ff', bgColor: '#FEF9C3' },
 ];
 
 const priceRanges = [
   { id: 'all', label: 'Tất cả', min: 0, max: Infinity },
   { id: '0-50', label: 'Dưới 50.000đ', min: 0, max: 50000 },
-  { id: '50-150', label: '50.000 – 150.000đ', min: 50000, max: 150000 },
+  { id: '50-150', label: '50.000 - 150.000đ', min: 50000, max: 150000 },
   { id: '150+', label: 'Trên 150.000đ', min: 150000, max: Infinity },
 ];
 
 const sortOptions = [
-  { id: 'default', label: 'Mặc định' },
+  { id: 'default', label: 'Sắp xếp' },
   { id: 'price-asc', label: 'Giá thấp đến cao' },
   { id: 'price-desc', label: 'Giá cao đến thấp' },
 ];
 
 export default function ProductsPage() {
+  const router = useRouter();
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
   const [priceRange, setPriceRange] = useState('all');
   const [sort, setSort] = useState('default');
   const [showSortMenu, setShowSortMenu] = useState(false);
+  const [showPriceMenu, setShowPriceMenu] = useState(false);
+
+  const toolbarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (router.isReady && router.query.category) {
+      const catParam = Array.isArray(router.query.category)
+        ? router.query.category[0]
+        : router.query.category;
+
+      const found = categoryList.find(
+        c => c.id.toLowerCase() === catParam.toLowerCase() ||
+          c.id.toLowerCase().replace(/ /g, '-') === catParam.toLowerCase()
+      );
+      if (found) {
+        setActiveCategory(found.id);
+      }
+    }
+  }, [router.isReady, router.query.category]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (toolbarRef.current && !toolbarRef.current.contains(event.target as Node)) {
+        setShowPriceMenu(false);
+        setShowSortMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const selectedRange = priceRanges.find(r => r.id === priceRange)!;
   const selectedSort = sortOptions.find(s => s.id === sort)!;
@@ -96,7 +119,7 @@ export default function ProductsPage() {
           <div className="page-header">
             <div>
               <h1 className="page-title">Sản Phẩm</h1>
-              <p className="page-desc">Rau củ sạch và hải sản tươi sống - tuyển chọn mỗi ngày</p>
+              <p className="page-desc">Rau củ sạch và hải sản tươi sống được tuyển chọn mỗi ngày</p>
             </div>
 
             {/* Search */}
@@ -135,7 +158,7 @@ export default function ProductsPage() {
                       className={`filter-item ${!activeCategory ? 'active' : ''}`}
                       onClick={() => setActiveCategory('')}
                     >
-                      <span className="fi-icon" style={{ color: '#111827' }}><MdApps /></span>
+                      <span className="fi-icon" style={{ color: '#111827' }}><LayoutGrid size={17} /></span>
                       Tất cả
                       <span className="fi-count">{allProducts.length}</span>
                     </button>
@@ -157,24 +180,6 @@ export default function ProductsPage() {
                   })}
                 </ul>
               </div>
-
-              {/* Price range */}
-              <div className="sidebar-block">
-                <p className="sidebar-label">Khoảng giá</p>
-                <ul className="filter-list">
-                  {priceRanges.map(r => (
-                    <li key={r.id}>
-                      <button
-                        className={`filter-item ${priceRange === r.id ? 'active' : ''}`}
-                        onClick={() => setPriceRange(r.id)}
-                      >
-                        <span className={`fi-radio ${priceRange === r.id ? 'checked' : ''}`} />
-                        {r.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </aside>
 
             {/* ══ MAIN CONTENT ══════════════════════════════════════════ */}
@@ -186,30 +191,58 @@ export default function ProductsPage() {
                   <strong>{filtered.length}</strong> sản phẩm
                 </p>
 
-                {/* Sort dropdown */}
-                <div className="sort-wrap">
-                  <button
-                    className="sort-btn"
-                    onClick={() => setShowSortMenu(v => !v)}
-                    id="sort-trigger"
-                  >
-                    {selectedSort.label}
-                    <ChevronDown size={14} className={`sort-chevron ${showSortMenu ? 'open' : ''}`} />
-                  </button>
-                  {showSortMenu && (
-                    <ul className="sort-menu">
-                      {sortOptions.map(o => (
-                        <li key={o.id}>
-                          <button
-                            className={`sort-option ${sort === o.id ? 'active' : ''}`}
-                            onClick={() => { setSort(o.id); setShowSortMenu(false); }}
-                          >
-                            {o.label}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                <div className="toolbar-controls" ref={toolbarRef}>
+                  {/* Khoảng giá dropdown (bên trái khung Mặc định) */}
+                  <div className="dropdown-wrap">
+                    <button
+                      className={`sort-btn ${priceRange !== 'all' ? 'active-filter' : ''}`}
+                      onClick={() => { setShowPriceMenu(v => !v); setShowSortMenu(false); }}
+                      id="price-trigger"
+                    >
+                      <span>{priceRange === 'all' ? 'Mức giá' : selectedRange.label}</span>
+                      <ChevronDown size={14} className={`sort-chevron ${showPriceMenu ? 'open' : ''}`} />
+                    </button>
+                    {showPriceMenu && (
+                      <ul className="sort-menu">
+                        {priceRanges.map(r => (
+                          <li key={r.id}>
+                            <button
+                              className={`sort-option ${priceRange === r.id ? 'active' : ''}`}
+                              onClick={() => { setPriceRange(r.id); setShowPriceMenu(false); }}
+                            >
+                              {r.label}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  {/* Sort dropdown (Khung Mặc định) */}
+                  <div className="sort-wrap">
+                    <button
+                      className="sort-btn"
+                      onClick={() => { setShowSortMenu(v => !v); setShowPriceMenu(false); }}
+                      id="sort-trigger"
+                    >
+                      {selectedSort.label}
+                      <ChevronDown size={14} className={`sort-chevron ${showSortMenu ? 'open' : ''}`} />
+                    </button>
+                    {showSortMenu && (
+                      <ul className="sort-menu">
+                        {sortOptions.map(o => (
+                          <li key={o.id}>
+                            <button
+                              className={`sort-option ${sort === o.id ? 'active' : ''}`}
+                              onClick={() => { setSort(o.id); setShowSortMenu(false); }}
+                            >
+                              {o.label}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -317,17 +350,17 @@ export default function ProductsPage() {
           height: 28px;
           margin-right: 6px;
           flex-shrink: 0;
-          background: var(--hover-bg);
+          background: #FEF2F2;
           border: none;
           border-radius: 50%;
-          color: var(--text-muted);
+          color: #EF4444;
           cursor: pointer;
           transition: var(--transition);
         }
 
         .sb-clear:hover {
-          background: var(--border-color);
-          color: var(--text-main);
+          background: #FEE2E2;
+          color: #DC2626;
         }
 
         /* ── Layout ── */
@@ -438,8 +471,11 @@ export default function ProductsPage() {
         }
 
         .fi-icon {
-          font-size: 0.95rem;
-          display: flex;
+          font-size: 1.1rem;
+          width: 22px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
           flex-shrink: 0;
         }
 
@@ -492,7 +528,14 @@ export default function ProductsPage() {
           color: var(--text-main);
         }
 
-        /* Sort */
+        /* Toolbar Controls */
+        .toolbar-controls {
+          display: flex;
+          align-items: center;
+          gap: 0.65rem;
+        }
+
+        .dropdown-wrap,
         .sort-wrap {
           position: relative;
         }
@@ -515,6 +558,13 @@ export default function ProductsPage() {
 
         .sort-btn:hover {
           border-color: var(--text-main);
+        }
+
+        .sort-btn.active-filter {
+          border-color: #22C55E;
+          color: #15803D;
+          background: #F0FDF4;
+          font-weight: 600;
         }
 
         .sort-chevron {

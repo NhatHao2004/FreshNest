@@ -198,6 +198,8 @@ input {
   display: flex;
   align-items: center;
   gap: 1.75rem;
+  margin-right: auto;
+  margin-left: 2.5rem;
 }
 
 .nav-link {
@@ -348,12 +350,13 @@ input {
 }
 
 .hero-title {
-  font-size: 3.25rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
   color: var(--text-main);
   margin-bottom: 0.75rem;
+  white-space: nowrap;
 }
 
 .hero-subtitle {
@@ -553,8 +556,8 @@ input {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: #F9FAFB;
-  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -691,22 +694,29 @@ input {
   flex: 1;
 }
 
+.card-name-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
 .product-name {
   font-size: 1rem;
   font-weight: 600;
   color: var(--text-main);
-  margin-bottom: 0.4rem;
 }
 
 .price-row {
-  margin-bottom: 1rem;
   display: flex;
   align-items: baseline;
   gap: 0.2rem;
+  flex-shrink: 0;
 }
 
 .product-price {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--text-main);
 }
@@ -962,7 +972,7 @@ input {
     grid-template-columns: 1fr;
   }
   .hero-title {
-    font-size: 2.5rem;
+    font-size: clamp(1.35rem, 6.2vw, 2rem);
   }
   .footer-bottom {
     flex-direction: column;

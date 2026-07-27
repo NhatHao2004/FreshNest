@@ -7,21 +7,19 @@ interface CategoryItem {
   id: string;
   name: string;
   icon: React.ReactNode;
-  theme: 'green' | 'blue';
   iconColor: string;
 }
 
 const categories: CategoryItem[] = [
-  // Hàng 1: Nông sản - Icon xanh lá
-  { id: 'rau-xanh', name: 'Rau xanh', icon: <FaLeaf />, theme: 'green', iconColor: '#16A34A' },
-  { id: 'cu-qua', name: 'Củ quả', icon: <FaCarrot />, theme: 'green', iconColor: '#16A34A' },
-  { id: 'trai-cay', name: 'Trái cây', icon: <FaAppleWhole />, theme: 'green', iconColor: '#16A34A' },
-  { id: 'nam', name: 'Nấm', icon: <GiMushroom />, theme: 'green', iconColor: '#16A34A' },
-  // Hàng 2: Hải sản - Icon xanh nước
-  { id: 'ca', name: 'Cá', icon: <FaFish />, theme: 'blue', iconColor: '#0284C7' },
-  { id: 'tom', name: 'Tôm', icon: <GiShrimp />, theme: 'blue', iconColor: '#0284C7' },
-  { id: 'cua', name: 'Cua', icon: <GiCrab />, theme: 'blue', iconColor: '#0284C7' },
-  { id: 'muc', name: 'Mực', icon: <GiSquid />, theme: 'blue', iconColor: '#0284C7' },
+  // 8 màu riêng biệt cho 8 icon
+  { id: 'Rau xanh', name: 'Rau xanh', icon: <FaLeaf />, iconColor: '#16A34A' },
+  { id: 'Củ quả', name: 'Củ quả', icon: <FaCarrot />, iconColor: '#EA580C' },
+  { id: 'Trái cây', name: 'Trái cây', icon: <FaAppleWhole />, iconColor: '#DB2777' },
+  { id: 'Nấm', name: 'Nấm', icon: <GiMushroom />, iconColor: '#92400E' },
+  { id: 'Hải sản', name: 'Hải sản', icon: <FaFish />, iconColor: '#2563EB' },
+  { id: 'Tôm', name: 'Tôm', icon: <GiShrimp />, iconColor: '#DC2626' },
+  { id: 'Cua', name: 'Cua', icon: <GiCrab />, iconColor: '#7C3AED' },
+  { id: 'Mực', name: 'Mực', icon: <GiSquid />, iconColor: '#ffc800ff' },
 ];
 
 const Categories: React.FC = () => {
@@ -38,10 +36,13 @@ const Categories: React.FC = () => {
           {categories.map((cat) => (
             <Link
               key={cat.id}
-              href={`/san-pham?category=${cat.id}`}
-              className={`cat-card cat-card-${cat.theme}`}
+              href={`/san-pham?category=${encodeURIComponent(cat.id)}`}
+              className="cat-card"
             >
-              <div className="cat-icon-wrapper">
+              <div
+                className="cat-icon-wrapper"
+                style={{ backgroundColor: '#FFFFFF', border: '1px solid rgba(0, 0, 0, 0.12)' }}
+              >
                 <span className="cat-icon" style={{ color: cat.iconColor }}>
                   {cat.icon}
                 </span>
